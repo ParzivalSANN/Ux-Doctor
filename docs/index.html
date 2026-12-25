@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UX Doctor · Kanıta dayalı UX ve erişilebilirlik tanı eklentisi</title>
+<meta name="description" content="Açık sayfayı salt okunur denetleyen, WCAG 2.2 AA ve Don Norman ilkelerine göre bulgu üreten Chrome yan panel eklentisi.">
+<style>
+  :root { --ink:#1b1f24; --muted:#59636e; --line:#d8dee4; --accent:#0b6e4f; --bg:#fbfbf9; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:17px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif; color:var(--ink); background:var(--bg); }
+  main { max-width:760px; margin:0 auto; padding:56px 20px 80px; }
+  h1 { font-size:2.2rem; line-height:1.15; margin:0 0 12px; letter-spacing:-.01em; }
+  h2 { font-size:1.25rem; margin:48px 0 12px; }
+  p.lead { font-size:1.15rem; color:var(--muted); margin:0 0 24px; }
+  video { width:100%; border:1px solid var(--line); border-radius:8px; background:#000; }
+  .cap { font-size:.9rem; color:var(--muted); margin-top:6px; }
+  ul, ol { padding-left:1.3em; } li { margin:6px 0; }
+  code { font:.92em ui-monospace,Consolas,monospace; background:#eef1f3; padding:1px 5px; border-radius:4px; }
+  pre { background:#eef1f3; padding:12px 14px; border-radius:6px; overflow:auto; }
+  a { color:var(--accent); }
+  .btn { display:inline-block; padding:10px 18px; border-radius:6px; background:var(--accent); color:#fff; text-decoration:none; font-weight:600; }
+  .btn:focus-visible, a:focus-visible { outline:3px solid #f2b705; outline-offset:2px; }
+  footer { margin-top:56px; padding-top:16px; border-top:1px solid var(--line); font-size:.9rem; color:var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <h1>UX Doctor</h1>
+  <p class="lead">Açık olan web sayfasını salt okunur denetleyen bir Chrome yan panel eklentisi. WCAG 2.2 AA erişilebilirlik ihlallerini ve Don Norman ilkelerine aykırılıkları bulur. Her bulgu, sayfadaki öğeyi gösteren bir CSS seçicisiyle gelir.</p>
+  <p><a class="btn" href="https://github.com/ParzivalSANN/Ux-Doctor">Kaynak kod (GitHub)</a></p>
+
+  <h2>Demo</h2>
+  <video controls preload="metadata" playsinline>
+    <source src="ux-doctor-demo.mp4" type="video/mp4">
+    Tarayıcınız videoyu oynatamıyor. <a href="ux-doctor-demo.mp4">Videoyu indirin.</a>
+  </video>
+  <p class="cap">Sessiz ekran kaydı, yaklaşık 1 dk 45 sn.</p>
+
+  <h2>Ne yapıyor</h2>
+  <ul>
+    <li><strong>Deterministik katman:</strong> kontrast, isimsiz form alanı, boş düğme, küçük dokunma hedefi, başlık sırası gibi WCAG kontrolleri.</li>
+    <li><strong>Yorumsal katman:</strong> Norman'ın 6 ilkesine göre değerlendirme.</li>
+    <li><strong>Sayfada göster:</strong> bulguya tıklayınca ilgili öğe sayfada çerçeveyle vurgulanır.</li>
+    <li><strong>Halüsinasyon kalkanı:</strong> modelin önerdiği seçici gerçek DOM'da yoksa bulgu atılır.</li>
+    <li><strong>JSON rapor:</strong> sonuçlar indirilebilir. Repoda 3 örnek site raporu var (<code>reports/</code>).</li>
+  </ul>
+
+  <h2>Kurulum</h2>
+  <ol>
+    <li>Repoyu indirin ve bağımlılıkları kurup derleyin:
+<pre>git clone https://github.com/ParzivalSANN/Ux-Doctor.git
+cd Ux-Doctor
+npm install
+npm run build</pre></li>
+    <li>Chrome'da <code>chrome://extensions</code> adresini açın, sağ üstten <strong>Geliştirici modu</strong>nu açın.</li>
+    <li><strong>Paketlenmemiş öğe yükle</strong> düğmesine basın ve oluşan <code>dist</code> klasörünü seçin.</li>
+    <li>Herhangi bir sayfada eklenti simgesine tıklayın, yan panelde <strong>Tek Tıkla UX Teşhisini Başlat</strong>'a basın.</li>
+  </ol>
+
+  <footer>
+    MYAZ381 Deneyim Mühendisliği · Ödev 2 · Berkay Aşıkoğlu.
+    Ayrıntılı yöntem, skorlama ve doğrulama sonuçları <a href="https://github.com/ParzivalSANN/Ux-Doctor#readme">README</a> içinde.
+  </footer>
+</main>
+</body>
+</html>
